@@ -180,6 +180,7 @@ window.TRIP = {
     anneve:{ n: "Ann & Eve Atelier", a: "Taman Ratu, Kedoya Utara, Jakarta Barat", q: "Ann & Eve Atelier Kedoya", map: "https://maps.app.goo.gl/bZt6miKM5SF92m2K9" },
     bsteak:{ n: "B'Steak Grill & Pancake Greenville", a: "Green Ville, Duri Kepa, Jakarta Barat", q: "B'Steak Grill & Pancake Greenville", map: "https://maps.app.goo.gl/ipBZyYfBnsstAsqf7" },
     republik:{ n: "Republik Seafood PIK", a: "Pantai Indah Kapuk, Jakarta Utara", q: "Republik Seafood PIK", map: "https://maps.app.goo.gl/aJtJxdHnJnfwGx3V8" },
+    remboelan:{ n: "Remboelan Central Park Mall", a: "Central Park Mall 1F (L1-118 & L1-119), Jl. Letjen S. Parman No.28, Slipi, Jakarta Barat", q: "Remboelan Central Park Mall", map: "https://maps.app.goo.gl/zKjjC5jR9sU7u7Jr9" },
     pagisore:{ n: "RM Pagi Sore Kedoya", a: "Kedoya, Jakarta Barat", q: "-6.1707286,106.7647468", map: "https://maps.app.goo.gl/DtxbQA7ZNcX3a6Pu6" },
     gambir:{ n: "Stasiun Gambir", a: "Gambir, Jakarta Pusat", q: "Stasiun Gambir" },
     senen: { n: "Stasiun Pasar Senen", a: "Senen, Jakarta Pusat", q: "Stasiun Pasar Senen" },
@@ -236,15 +237,11 @@ window.TRIP = {
         { go: ["car", 30, "9.7 km", "harris", "anneve"] },
         { time: "15:30", t: ["試訂婚禮服", "Fitting gaun lamaran", "Engagement dress fitting"], place: "anneve",
           note: ["店家下午 5 點休息", "Tutup pukul 17.00", "Closes at 5 pm"] },
-        { time: "17:00", t: ["晚餐（三選一）", "Makan malam (pilih satu)", "Dinner (pick one)"],
-          options: [
-            { place: "bsteak",   tag: ["西餐・牛排", "Steak", "Steak"], go: ["car", 3, "850 m"] },
-            { place: "pagisore", tag: ["印尼菜", "Masakan Indonesia", "Indonesian"], go: ["car", 4, "1.1 km"] },
-            { place: "republik", tag: ["海鮮", "Seafood", "Seafood"], go: ["car", 42, "16.6 km"] }
-          ],
-          note: ["交通時間是從禮服店出發", "Waktu tempuh dari butik", "Drive times are from the dress shop"] },
-        { go: ["car", [29, 36], "9–14 km", "pagisore", "harris"], label: ["從餐廳回飯店", "Dari restoran ke hotel", "Restaurant to hotel"] },
-        { time: "20:00", t: ["回飯店休息", "Kembali ke hotel, istirahat", "Back to the hotel to rest"], place: "harris" }
+        { go: ["car", [20, 35], "6–8 km", "anneve", "remboelan"] },
+        { time: "18:00", t: ["晚餐：Remboelan（印尼菜）", "Makan malam: Remboelan (masakan Indonesia)", "Dinner: Remboelan (Indonesian)"], place: "remboelan",
+          note: ["在 Central Park Mall 1 樓，最後點餐 22:00", "Di Central Park Mall lantai 1, last order 22.00", "Central Park Mall, 1st floor; last order 10 pm"] },
+        { go: ["car", [30, 45], "11–14 km", "remboelan", "harris"], label: ["從餐廳回飯店", "Dari restoran ke hotel", "Restaurant to hotel"] },
+        { time: "20:30", t: ["回飯店休息", "Kembali ke hotel, istirahat", "Back to the hotel to rest"], place: "harris" }
       ]
     },
     {
@@ -521,7 +518,10 @@ window.TRIP = {
   // 餐廳清單（來自試算表）
   food: [
     { id: "jkt", city: "jkt", groups: [
-      { name: ["12/15 晚餐候選", "Pilihan makan malam 15 Des", "Dinner options, Dec 15"], items: [
+      { name: ["12/15 晚餐", "Makan malam 15 Des", "Dinner, Dec 15"], items: [
+        ["Remboelan Central Park Mall", ["印尼菜", "Masakan Indonesia", "Indonesian"], "https://maps.app.goo.gl/zKjjC5jR9sU7u7Jr9"]
+      ]},
+      { name: ["其他候選", "Pilihan lain", "Other options"], items: [
         ["B'Steak Grill & Pancake", ["西餐・牛排", "Steak", "Steak"], "https://maps.app.goo.gl/ipBZyYfBnsstAsqf7"],
         ["Republik Seafood PIK", ["海鮮", "Seafood", "Seafood"], "https://maps.app.goo.gl/aJtJxdHnJnfwGx3V8"],
         ["RM Pagi Sore", ["印尼菜", "Masakan Indonesia", "Indonesian"], "https://maps.app.goo.gl/DtxbQA7ZNcX3a6Pu6"]
