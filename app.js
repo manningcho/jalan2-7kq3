@@ -40,6 +40,23 @@
     if (meta) meta.setAttribute("content", mix);
   }
   try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch (e) {}
+  // 手機系統把字放大（2026/12/22 爸爸的手機：日期和標題疊在一起）：只有字變大，getComputedStyle 也看不出來，
+  // 所以放一行看不見的 20px 字，實際寬度除以畫布量的寬度（畫布不會被放大）＝放大倍數。超過 1.2 倍就加 .big-text 換成上下排。
+  function textScale() {
+    var root = document.documentElement, el = document.createElement("span"), txt = "0000000000", s = 1;
+    el.className = "text-probe"; el.setAttribute("aria-hidden", "true"); el.textContent = txt;
+    document.body.appendChild(el);
+    try {
+      var ctx = document.createElement("canvas").getContext("2d");
+      ctx.font = "20px monospace";
+      s = el.getBoundingClientRect().width / ctx.measureText(txt).width || 1;
+    } catch (e) {}
+    el.remove();
+    var big = s > 1.2 && s < 10;
+    root.classList.toggle("big-text", big);
+    if (big) root.style.setProperty("--big-cap", (1.2 / s).toFixed(3)); else root.style.removeProperty("--big-cap");
+  }
+  textScale();
   var prefsOpen = false; // 右上角選單是否打開
 
   // 介面文字
@@ -2513,7 +2530,9 @@
     if (e.key === "Escape") { var o = document.querySelector(".driver"); if (o) o.remove(); if (prefsOpen) setPrefsOpen(false); closeJump(); closeDial(); }
   });
   window.addEventListener("hashchange", function () { prefsOpen = false; render(); window.scrollTo(0, 0); });
-  window.addEventListener("resize", function () { fit(); placeSays(); fitClock(); });
+  window.addEventListener("resize", function () { textScale(); fit(); placeSays(); fitClock(); });
+  // 到系統設定改完字的大小再切回來：重新量一次
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { textScale(); fit(); placeSays(); fitClock(); } });
   window.addEventListener("resize", dialResize); // 獨立一個：上面任何一個出錯也不影響轉盤換尺寸
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); placeSays(); });
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { placeSays(); fitClock(); }); // 字型晚到，字寬會變

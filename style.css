@@ -242,8 +242,8 @@ button { font: inherit; color: inherit; }
 .daylist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .dayrow { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 10px 4px; border-bottom: 1px solid var(--line); text-decoration: none; }
 .dayrow > svg { color: var(--blue); width: 22px; height: 22px; }
-.dr-no { font-family: var(--f-mono); font-size: 12px; color: var(--muted); width: 18px; }
-.dr-date { display: flex; flex-direction: column; width: 62px; flex: none; line-height: 1.15; }
+.dr-no { font-family: var(--f-mono); font-size: 12px; color: var(--muted); min-width: 18px; flex: none; }
+.dr-date { display: flex; flex-direction: column; min-width: 62px; flex: none; line-height: 1.15; }
 .dr-date b { font-family: var(--f-mono); font-size: 20px; font-weight: 600; }
 .dr-date small { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
 .dr-title { flex: 1; min-width: 0; font-weight: 700; font-size: 18px; line-height: 1.35; }
@@ -314,7 +314,7 @@ button { font: inherit; color: inherit; }
 .go-body { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); }
 .go-ic { display: flex; }
 .go-ic svg { width: 24px; height: 24px; }
-.go-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.go-txt { flex: 1; min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; line-height: 1.3; }
 .go-txt b { font-size: 17px; }
 .go-txt small { font-size: 13px; opacity: .9; }
 .go-km { font-family: var(--f-mono); font-size: 12px; }
@@ -773,3 +773,44 @@ button.tilt-chip.is-in { pointer-events: auto; cursor: pointer; }
 .tix-foot small { font-size: 13px; color: var(--muted); }
 .tix-go { align-self: flex-end; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--blue); }
 .tix-go svg { width: 16px; height: 16px; }
+
+/* ---------- 手機系統把字放大時（app.js 的 textScale() 量出來，超過 1.2 倍就加 .big-text） ----------
+   只有字會變大，px 寫死的寬度不會，所以這裡把並排的東西改成上下排，讓字有整行可以用。
+   --big-cap：本來就是大字的裝飾字（機場代碼）乘上它，最多只放大到 1.2 倍。放在檔案最後才蓋得過上面的規則 */
+.big-text .dayrow { display: grid; grid-template-columns: auto minmax(0, 1fr) 22px; gap: 2px 12px; padding-block: 14px; }
+.big-text .dr-date { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.big-text .dr-title { grid-column: 1 / 3; grid-row: 2; }
+.big-text .dayrow > svg { grid-column: 3; grid-row: 1 / 3; }
+.big-text .ev { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.big-text .ev-time, .big-text .ev-time.is-tbd { padding: 12px 4px 0; text-align: left; }
+.big-text .go { grid-template-columns: 14px minmax(0, 1fr); }
+.big-text .go-rail { margin-right: 4px; }
+.big-text .go-body { flex-wrap: wrap; padding: 12px 14px; border-radius: 24px; }
+.big-text .go-txt { flex-basis: calc(100% - 34px); }
+.big-text .go-nav { flex: 1 0 100%; justify-content: center; }
+.big-text .pager { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.big-text .pager a { min-width: 0; padding: 8px 10px; gap: 4px; }
+.big-text .pager .pg-next { grid-column: 2; }
+.big-text .pg-jump { grid-row: 2; grid-column: 1 / 3; justify-self: center; }
+.big-text .jump-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.big-text .tix-code { font-size: calc(clamp(32px, 10.5vw, 44px) * var(--big-cap, 1)); }
+/* 封面的四欄改成兩欄兩列；封面大標、整頁最長的單字（飯店名、網址、印尼文）放不下時在字中間換行，不要凸出畫面 */
+.big-text body { overflow-wrap: break-word; }
+.big-text .meta { grid-auto-columns: auto; }
+.big-text .bar-in { gap: 4px; }
+.big-text .back { padding-right: 0; }
+.big-text .seg { grid-auto-columns: auto; }
+.big-text .cover .meta { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.big-text .meta dd { white-space: normal; }
+.big-text .cover-title { font-size: calc(clamp(34px, 10vw, 48px) * var(--big-cap, 1)); }
+.big-text .pager a > svg { display: none; }
+.big-text .pager a { justify-content: center; text-align: center; }
+.big-text .tabs { flex-wrap: wrap; }
+.big-text .jump-day { padding-block: 7px; }
+.big-text .prefs-pop { width: min(330px, calc(100vw - 24px)); }
+.big-text .tix-route { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.big-text .tix-path i { display: none; }
+.big-text .tix-name, .big-text .mrow-t b, .big-text .row-main b, .big-text .para p { overflow-wrap: anywhere; }
+.big-text .row { flex-wrap: wrap; gap: 4px 12px; }
+.big-text .row-main { flex-basis: 100%; }
+.text-probe { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; white-space: nowrap; font-family: monospace; font-size: 20px; }
