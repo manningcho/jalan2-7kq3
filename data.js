@@ -333,8 +333,8 @@ window.TRIP = {
       ]
     },
     {
-      date: "2026-12-23", city: "yk", word: "jogja", art: "tamansari", // 王宮當天拿掉又加回，見 HANDOFF.md 2026/12/23
-      title: ["火車到日惹・王宮・水宮", "Kereta ke Yogyakarta · Keraton · Taman Sari", "Train to Yogyakarta · palace · water castle"],
+      date: "2026-12-23", city: "yk", word: "jogja", art: "tamansari", // 水宮改到 12/24，見 HANDOFF.md 2026/12/23
+      title: ["火車到日惹・王宮", "Kereta ke Yogyakarta · Keraton", "Train to Yogyakarta · palace"],
       items: [
         { time: "9:45", kind: "stay", t: ["退房，去火車站", "Check-out, ke stasiun", "Check out, go to the station"], place: "jhh" },
         { go: ["car", 7, "2.3 km", "jhh", "pwtst"] },
@@ -343,11 +343,8 @@ window.TRIP = {
         { go: ["car", [15, 20], "~3 km", "ykst", "keraton"] },
         { time: "13:10", t: ["日惹王宮", "Keraton Yogyakarta", "Yogyakarta Palace (Keraton)"], place: "keraton",
           warn: ["王宮 14:30 關門，到了先買票進去", "Keraton tutup 14.30, langsung beli tiket dan masuk", "Closes at 2:30 pm, buy tickets and go straight in"] },
-        { go: ["car", 10, "~1 km", "keraton", "tamansari"] },
-        { time: "14:15", t: ["水宮與地下清真寺", "Taman Sari & masjid bawah tanah", "Taman Sari water castle & underground mosque"], place: "tamansari",
-          warn: ["水宮 15:00 關門，到了先進去逛", "Taman Sari tutup 15.00, langsung masuk dulu", "Closes at 3 pm, go in first"] },
-        { time: "16:00", t: ["吃飯", "Makan", "Meal"], links: [["food-yk", ["日惹餐廳清單", "Daftar tempat makan Yogyakarta", "Yogyakarta restaurants"]]] },
-        { go: ["car", 16, "4.1 km", "tamansari", "malioboro"] },
+        { time: "14:45", t: ["吃飯", "Makan", "Meal"], links: [["food-yk", ["日惹餐廳清單", "Daftar tempat makan Yogyakarta", "Yogyakarta restaurants"]]] },
+        { go: ["car", [10, 15], "~2 km", "keraton", "malioboro"] },
         { time: "18:00", t: ["逛馬里奧博羅街", "Jalan-jalan di Malioboro", "Stroll Malioboro Street"], place: "malioboro" },
         { time: "20:00", t: ["晚餐", "Makan malam", "Dinner"] },
         { go: ["car", 47, "14.4 km", "malioboro", "villa"] },
@@ -357,24 +354,20 @@ window.TRIP = {
     },
     {
       date: "2026-12-24", city: "yk", word: "borobudur", art: "stupa", xmas: true, // 聖誕兩天：飄雪花和金粉、小花戴聖誕帽、天空飛過雪橇、背景淡淡的聖誕花紋
-      title: ["婆羅浮屠", "Candi Borobudur", "Borobudur"],
+      title: ["婆羅浮屠・水宮", "Candi Borobudur · Taman Sari", "Borobudur · water castle"],
       items: [
         { time: "9:00", t: ["出發去婆羅浮屠", "Berangkat ke Borobudur", "Leave for Borobudur"], place: "villa" },
         { go: ["car", 67, "41.3 km", "villa", "borobudur"] },
         { time: "10:20", t: ["抵達婆羅浮屠", "Tiba di Borobudur", "Arrive at Borobudur"], place: "borobudur" },
         { time: "10:30", t: ["開始逛婆羅浮屠", "Mulai keliling Borobudur", "Explore Borobudur"],
           note: ["要爬上主塔得另外預約時段票，名額有限，出發前確認", "Naik ke candi perlu tiket khusus dengan kuota, cek sebelum berangkat", "Climbing the temple needs a timed ticket with limited spots, check ahead"] },
-        { go: ["car", 9, "4.6 km", "borobudur", "mendut"] },
-        { time: "12:00", t: ["附近的寺廟（例如孟督寺）", "Candi di sekitar (misalnya Candi Mendut)", "A nearby temple (e.g. Candi Mendut)"], place: "mendut" },
-        { time: "13:00", t: ["午餐（三選一）", "Makan siang (pilih satu)", "Lunch (pick one)"],
-          options: [
-            { place: "silver",     tag: ["印尼菜", "Masakan Indonesia", "Indonesian"], go: ["car", 5, "3.5 km"] },
-            { place: "demenake",   tag: ["自助取餐", "Prasmanan", "Buffet-style"], go: ["car", 9, "4.9 km"] },
-            { place: "vanbloemen", tag: ["景觀餐廳", "Resto pemandangan", "Restaurant with a view"], go: ["car", 11, "6.3 km"] }
-          ],
-          note: ["交通時間是從孟督寺出發", "Waktu tempuh dari Candi Mendut", "Drive times are from Candi Mendut"] },
-        { go: ["car", 82, "40.6 km", "borobudur", "malioboro"] },
-        { time: "15:00", t: ["回日惹市區", "Kembali ke kota Yogyakarta", "Back to Yogyakarta city"],
+        { time: "12:30", t: ["離開婆羅浮屠，回日惹市區", "Berangkat dari Borobudur ke kota Yogyakarta", "Leave Borobudur for Yogyakarta city"] },
+        { go: ["car", 82, "~41 km", "borobudur", "tamansari"] },
+        { time: "14:00", t: ["水宮與地下清真寺", "Taman Sari & masjid bawah tanah", "Taman Sari water castle & underground mosque"], place: "tamansari",
+          warn: ["水宮 15:00 關門，到了先進去逛", "Taman Sari tutup 15.00, langsung masuk dulu", "Closes at 3 pm, go in first"] },
+        { time: "15:10", t: ["午餐", "Makan siang", "Lunch"], links: [["food-yk", ["日惹餐廳清單", "Daftar tempat makan Yogyakarta", "Yogyakarta restaurants"]]] },
+        { go: ["car", 16, "4.1 km", "tamansari", "malioboro"] },
+        { t: ["逛馬里奧博羅街（可去可不去）", "Malioboro (opsional)", "Malioboro Street (optional)"],
           note: ["可以再去馬里奧博羅街，穿傳統服裝拍照", "Bisa ke Malioboro lagi, foto pakai baju adat", "Option: Malioboro again for photos in traditional dress"], place: "malioboro" },
         { go: ["car", 47, "14.4 km", "malioboro", "villa"] },
         { kind: "stay", t: ["回 villa", "Kembali ke villa", "Back to the villa"], place: "villa" }
