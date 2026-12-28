@@ -425,11 +425,11 @@ window.TRIP = {
       date: "2026-12-28", city: "bali", word: "uluwatu", art: "cliff",
       title: ["南灣水上活動・烏魯瓦圖", "Tanjung Benoa · Uluwatu", "Tanjung Benoa · Uluwatu"],
       items: [
-        { time: "9:00", t: ["出發去南灣", "Berangkat ke Tanjung Benoa", "Leave for Tanjung Benoa"], place: "casa" },
+        { time: "10:00", t: ["出發去南灣", "Berangkat ke Tanjung Benoa", "Leave for Tanjung Benoa"], place: "casa" },
         { go: ["car", 41, "21.2 km", "casa", "benoa"] },
         { t: ["水上活動", "Olahraga air", "Water sports"], place: "benoa",
           note: ["拖曳傘、水上摩托車、香蕉船等", "Parasailing, jet ski, banana boat, dll.", "Parasailing, jet ski, banana boat and more"] },
-        { time: "13:00", t: ["午餐", "Makan siang", "Lunch"] },
+        { time: "13:30", t: ["午餐", "Makan siang", "Lunch"] },
         { go: ["car", 63, "27.8 km", "benoa", "uluwatu"] },
         { time: "15:30", t: ["懸崖上的烏魯瓦圖神廟", "Pura Luhur Uluwatu di tebing", "Uluwatu Temple on the cliffs"], place: "uluwatu",
           note: ["這裡的猴子也會搶東西。進廟要圍紗龍，現場會提供", "Monyet di sini juga suka merebut barang. Wajib pakai sarung (disediakan)", "Monkeys here grab things too. Sarongs are required and provided"] },
