@@ -415,42 +415,53 @@ window.TRIP = {
       ]
     },
     {
-      date: "2026-12-27", city: "bali", word: "penida", art: "sea",
-      title: ["佩尼達島一日遊", "Nusa Penida sehari", "Nusa Penida day trip"],
+      date: "2026-12-27", city: "bali", word: "santai", art: "gate", // 原本是佩尼達島一日遊，見 HANDOFF.md 2026/12/28
+      title: ["在別墅休息", "Istirahat di vila", "Rest day at the villa"],
       items: [
-        { time: "6:30", t: ["出發去沙努爾碼頭", "Berangkat ke Pelabuhan Sanur", "Leave for Sanur Harbour"], place: "casa",
-          note: ["不帶大行李", "Tidak bawa koper", "No big luggage"] },
-        { go: ["car", 67, "17.9 km", "casa", "sanur"],
-          note: ["試算表預估 1 小時（Google Maps 白天約 1 小時，清晨通常更快）", "Rencana 1 jam (Google Maps siang hari ±1 jam, pagi biasanya lebih cepat)", "Planned 1 hr (Google Maps about 1 hr by day, faster at dawn)"] },
-        { time: "7:30", kind: "boat", t: ["搭快艇去佩尼達島", "Fast boat ke Nusa Penida", "Fast boat to Nusa Penida"], place: "sanur",
-          note: ["船程約 45 分鐘", "Sekitar 45 menit", "About 45 minutes"],
-          links: [["https://nusapenidafastboatticket.com/", ["快艇訂票網站", "Situs tiket fast boat", "Fast boat tickets"]]] },
-        { time: "8:30–15:30", t: ["佩尼達島景點", "Keliling Nusa Penida", "Nusa Penida highlights"],
-          note: ["浮潛（Manta Bay／Gamat Bay 找魔鬼魚和熱帶魚）・精靈海灘 Kelingking・破碎海灘 Broken Beach・天仙裂痕 Angel's Billabong・島上吃午餐",
-                 "Snorkeling (Manta Bay / Gamat Bay) · Pantai Kelingking · Broken Beach · Angel's Billabong · makan siang di pulau",
-                 "Snorkeling (Manta Bay / Gamat Bay for manta rays) · Kelingking Beach · Broken Beach · Angel's Billabong · lunch on the island"] },
-        { time: "16:30", kind: "boat", t: ["搭末班快艇回沙努爾", "Fast boat terakhir ke Sanur", "Last fast boat back to Sanur"], place: "sanur" },
-        { go: ["car", 50, "14.2 km", "sanur", "casa"] },
-        { time: "18:00", t: ["接送回飯店", "Diantar ke hotel", "Transfer back to the villa"], place: "casa" }
+        { time: ["全天", "Seharian", "All day"], t: ["在別墅休息", "Istirahat di vila", "Rest at the villa"], place: "casa" }
       ]
     },
     {
-      date: "2026-12-28", city: "bali", word: "penida", art: "sea", // 原本是南灣・烏魯瓦圖，2026/12/28 當天改，見 HANDOFF.md
+      date: "2026-12-28", city: "bali", word: "uluwatu", art: "cliff",
+      title: ["南灣水上活動・烏魯瓦圖", "Tanjung Benoa · Uluwatu", "Tanjung Benoa · Uluwatu"],
+      items: [
+        { time: "9:00", t: ["出發去南灣", "Berangkat ke Tanjung Benoa", "Leave for Tanjung Benoa"], place: "casa" },
+        { go: ["car", 41, "21.2 km", "casa", "benoa"] },
+        { t: ["水上活動", "Olahraga air", "Water sports"], place: "benoa",
+          note: ["拖曳傘、水上摩托車、香蕉船等", "Parasailing, jet ski, banana boat, dll.", "Parasailing, jet ski, banana boat and more"] },
+        { time: "13:00", t: ["午餐", "Makan siang", "Lunch"] },
+        { go: ["car", 63, "27.8 km", "benoa", "uluwatu"] },
+        { time: "15:30", t: ["懸崖上的烏魯瓦圖神廟", "Pura Luhur Uluwatu di tebing", "Uluwatu Temple on the cliffs"], place: "uluwatu",
+          note: ["這裡的猴子也會搶東西。進廟要圍紗龍，現場會提供", "Monyet di sini juga suka merebut barang. Wajib pakai sarung (disediakan)", "Monkeys here grab things too. Sarongs are required and provided"] },
+        { time: "18:00", t: ["夕陽卡恰火舞表演", "Tari Kecak & Api saat matahari terbenam", "Kecak & Fire Dance at sunset"], place: "uluwatu" },
+        { time: "19:30", t: ["晚餐後回飯店", "Makan malam lalu kembali ke hotel", "Dinner, then back to the villa"],
+          note: ["回程會經過金巴蘭，可以吃海鮮", "Searah dengan Jimbaran, bisa makan seafood", "Jimbaran seafood is on the way back"],
+          links: [["food-bali", ["峇里島餐廳清單（海鮮）", "Daftar tempat makan Bali (seafood)", "Bali restaurants (seafood)"]]] },
+        { go: ["car", 84, "26.7 km", "uluwatu", "casa"] }
+      ]
+    },
+    {
+      date: "2026-12-29", city: "bali", word: "penida", art: "sea", // 原本是京打馬尼火山，2026/12/28 改，見 HANDOFF.md
       title: ["佩尼達島西線", "Nusa Penida bagian barat", "West Nusa Penida"],
       items: [
-        { time: "10:00", t: ["佩尼達島西線出發", "Mulai rute barat Nusa Penida", "Start the west Nusa Penida route"], place: "penidaport",
-          note: ["後面的時間都是從島上碼頭 10:00 出發估的，實際照司機安排", "Jam berikutnya perkiraan, dihitung dari pelabuhan di pulau pukul 10:00. Ikuti arahan sopir", "Later times are estimates, counted from leaving the island harbour at 10:00. Follow your driver's plan"] },
+        { time: "7:00", t: ["出發去沙努爾碼頭", "Berangkat ke Pelabuhan Sanur", "Leave for Sanur Harbour"], place: "casa",
+          note: ["不帶大行李", "Tidak bawa koper", "No big luggage"] },
+        { go: ["car", 67, "17.9 km", "casa", "sanur"] },
+        { time: "8:30", kind: "boat", t: ["搭快艇去佩尼達島", "Fast boat ke Nusa Penida", "Fast boat to Nusa Penida"], place: "sanur",
+          note: ["船程約 45 分鐘。後面的時間都是估的，實際照司機安排", "Sekitar 45 menit. Jam berikutnya perkiraan, ikuti arahan sopir", "About 45 minutes. Later times are estimates, follow your driver's plan"],
+          warn: ["開船時間以船票為準", "Jam berangkat ikuti tiket", "Go by the departure time on your ticket"],
+          links: [["https://nusapenidafastboatticket.com/", ["快艇訂票網站", "Situs tiket fast boat", "Fast boat tickets"]]] },
         { go: ["car", 45, "15 km", "penidaport", "kelingking"] },
-        { time: "10:45", t: ["恐龍灣", "Pantai Kelingking", "Kelingking Beach"], place: "kelingking",
+        { time: "10:15", t: ["恐龍灣", "Pantai Kelingking", "Kelingking Beach"], place: "kelingking",
           note: ["在上面的觀景台拍照就很漂亮。下到沙灘的路很陡，來回很花時間", "Foto dari atas sudah bagus. Jalan turun ke pantai sangat curam dan lama", "The view from the top is the highlight. The path down is very steep and slow"] },
         { go: ["car", 25, "7 km", "kelingking", "brokenbeach"] },
-        { time: "12:15", t: ["破碎海灘", "Broken Beach", "Broken Beach"], place: "brokenbeach",
+        { time: "11:55", t: ["破碎海灘", "Broken Beach", "Broken Beach"], place: "brokenbeach",
           note: ["午餐可以在停車場旁的小吃店解決", "Bisa makan siang di warung dekat parkiran", "Lunch is possible at the warungs by the car park"] },
-        { t: ["天使浴池", "Angel's Billabong", "Angel's Billabong"], place: "billabong", time: "13:00",
+        { t: ["天使浴池", "Angel's Billabong", "Angel's Billabong"], place: "billabong", time: "12:45",
           note: ["就在破碎海灘旁邊，走路過去", "Dekat Broken Beach, jalan kaki", "Next to Broken Beach, on foot"],
           warn: ["在上面看就好，不要下水。會突然打來大浪，發生過意外", "Lihat dari atas saja, jangan turun ke air. Ombak besar bisa datang tiba-tiba", "Look from above and stay out of the water. Large waves can hit without warning"] },
         { go: ["car", 40, "18 km", "billabong", "crystalbay"] },
-        { time: "14:25", t: ["水晶灣", "Crystal Bay", "Crystal Bay"], place: "crystalbay",
+        { time: "14:10", t: ["水晶灣", "Crystal Bay", "Crystal Bay"], place: "crystalbay",
           note: ["最後一站，可以在沙灘休息。海流強，下水要小心", "Tempat terakhir, bisa santai di pantai. Arus kuat, hati-hati kalau berenang", "Last stop, good for a rest on the beach. Currents are strong, take care in the water"] },
         { go: ["car", 20, "9 km", "crystalbay", "penidaport"] },
         { time: "16:30", kind: "boat", t: ["搭快艇回沙努爾", "Fast boat ke Sanur", "Fast boat back to Sanur"], place: "penidaport",
@@ -458,24 +469,6 @@ window.TRIP = {
           warn: ["開船時間和碼頭以船票為準，提早 30 分鐘到", "Jam dan pelabuhan ikuti tiket, datang 30 menit lebih awal", "Go by the time and harbour on your ticket, and arrive 30 minutes early"] },
         { go: ["car", 50, "14.2 km", "sanur", "casa"] },
         { time: "18:15", t: ["回飯店", "Kembali ke hotel", "Back to the villa"], place: "casa" }
-      ]
-    },
-    {
-      date: "2026-12-29", city: "bali", word: "kintamani", art: "volcano",
-      title: ["傳統村落・京打馬尼火山", "Desa Penglipuran · Kintamani", "Penglipuran village · Kintamani volcano"],
-      items: [
-        { time: "8:30", t: ["專車前往邦利縣", "Mobil sewaan ke Bangli", "Private car to Bangli"], place: "casa" },
-        { go: ["car", 121, "52.9 km", "casa", "penglipuran"],
-          note: ["試算表預估 1 小時（Google Maps 約 2 小時）", "Rencana 1 jam (Google Maps sekitar 2 jam)", "Planned 1 hr (Google Maps about 2 hrs)"] },
-        { time: "9:30", t: ["彭利普蘭文化村", "Desa Wisata Penglipuran", "Penglipuran Village"], place: "penglipuran",
-          note: ["全世界最乾淨的傳統村落之一", "Salah satu desa terbersih di dunia", "One of the cleanest traditional villages in the world"] },
-        { go: ["car", 28, "19.0 km", "penglipuran", "kintamani"] },
-        { time: "11:30", t: ["前往京打馬尼高地", "Menuju Kintamani", "Up to Kintamani"], place: "kintamani",
-          note: ["山上比較涼，帶件薄外套", "Di atas lebih sejuk, bawa jaket tipis", "Cooler up here, bring a light jacket"] },
-        { time: "12:30", t: ["景觀午餐，看巴杜爾火山和湖", "Makan siang dengan pemandangan Gunung & Danau Batur", "Lunch overlooking Mount Batur and the lake"] },
-        { time: "14:30", t: ["景觀咖啡廳拍照，或去咖啡園", "Kafe dengan pemandangan atau kebun kopi", "View café or a local coffee farm"] },
-        { go: ["car", 137, "62.7 km", "kintamani", "casa"] },
-        { time: "17:30", t: ["回飯店", "Kembali ke hotel", "Back to the villa"], place: "casa" }
       ]
     },
     {
